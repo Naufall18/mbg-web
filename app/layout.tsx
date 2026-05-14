@@ -1,0 +1,24 @@
+import type { Metadata } from 'next';
+import './globals.css';
+import { AuthProvider } from '@/lib/auth-context';
+
+export const metadata: Metadata = {
+  title: 'MBG Finance - Dashboard Keuangan',
+  description: 'Sistem Kasir Pemasukan & Pengeluaran untuk Makan Bergizi Gratis',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="id">
+      <body>
+        <AuthProvider>
+          {children}
+        </AuthProvider>
+      </body>
+    </html>
+  );
+}
